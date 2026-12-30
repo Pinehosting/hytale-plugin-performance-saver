@@ -66,6 +66,15 @@ jobs:
           echo "artifact_id=$ARTIFACT_ID" >> $GITHUB_OUTPUT
           echo "Detected artifact ID: $ARTIFACT_ID"
 
+      - name: Set manifest version for release
+        if: steps.version.outputs.is_release == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          MANIFEST=src/main/resources/manifest.json
+          jq --arg v "$VERSION" '.Version = $v' "$MANIFEST" > "$RUNNER_TEMP/manifest.json"
+          mv "$RUNNER_TEMP/manifest.json" "$MANIFEST"
+
       - name: Build (clean package)
         run: >
           mvn -B -V
