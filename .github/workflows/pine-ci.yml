@@ -66,11 +66,6 @@ jobs:
           echo "artifact_id=$ARTIFACT_ID" >> $GITHUB_OUTPUT
           echo "Detected artifact ID: $ARTIFACT_ID"
 
-      - name: Set up Maven to properly use hytale jar dep
-        run: |
-          mkdir -p $HOME/.m2
-          mvn install:install-file -Dfile=HytaleServer.jar -DgroupId=com.hypixel.hytale -DartifactId=HytaleServer-parent -Dversion=1.0-SNAPSHOT -Dpackaging=jar
-
       - name: Build (clean package)
         run: >
           mvn -B -V
